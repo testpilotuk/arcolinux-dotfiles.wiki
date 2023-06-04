@@ -206,7 +206,6 @@ uncomment: %wheel ALL=(ALL) ALL
 
 ### Add AUR Helper
 ```
-$ sudo pacman -S man (man-db)
 $ git clone https://aur.archlinux.org/paru.git
 $ cd paru
 $ makepkg -si
