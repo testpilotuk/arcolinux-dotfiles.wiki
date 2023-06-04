@@ -1,5 +1,7 @@
 # My Archlinux install notes
 
+Whilst other people are welcome to use these notes, I created this wiki page as notes for myself and would advise looking at my sources listed below rather than just working from these notes.
+
 ## ISO check
 
 Download the torrent file from https://archlinux.org/download/ and then right click the file and download the iso using Transmission.
