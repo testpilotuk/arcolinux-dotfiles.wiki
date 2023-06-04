@@ -55,8 +55,8 @@ NOTE: If the disk from which you want to boot already has an EFI system partitio
 
 ### for mirror:
 `# reflector -c Portugal -a 6 --sort rate --save /etc/pacman.d/mirrorlist`
-(6 = number of hours since last updated)
-or Arcolinux mirrorx which is an alias for:
+(6 = number of hours since last updated)<br />
+or Arcolinux mirrorx which is an alias for:<br />
 `# reflector --age 6 --latest 20  --fastest 20 --threads 5 --sort rate --protocol https --save /etc/pacman.d/mirrorlist`
 
 `# pacman -Sy (to refresh servers)`
@@ -127,7 +127,7 @@ btrfs partition Linux filesystem code 83 /dev/vda2 (rest of the disk)
 
 ### BASE Install
 ```
-# pacstrap -K /mnt base linux linux-firmware amd-ucode (ucode for amd, intel or nvidia) btrfx-progs vim
+# pacstrap -K /mnt base linux linux-firmware amd-ucode (ucode for amd, intel or nvidia) btrfs-progs vim
 # genfstab -U /mnt >> /mnt/etc/fstab
 # cat /mnt/etc/fstab (to check)
 # arch-chroot /mnt
