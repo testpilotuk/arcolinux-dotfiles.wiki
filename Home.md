@@ -54,7 +54,7 @@ NOTE: If the disk from which you want to boot already has an EFI system partitio
 
 
 ### for mirror:
-`# reflector -c Portugal -a 6 --sort rate --save mirrorlist /etc/pacman.d/`
+`# reflector -c Portugal -a 6 --sort rate --save /etc/pacman.d/mirrorlist`
 (6 = number of hours since last updated)
 or Arcolinux mirrorx which is an alias for:
 `# reflector --age 6 --latest 20  --fastest 20 --threads 5 --sort rate --protocol https --save /etc/pacman.d/mirrorlist`
