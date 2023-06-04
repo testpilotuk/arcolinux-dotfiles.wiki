@@ -1,6 +1,6 @@
 # My Archlinux install notes
 
-Whilst other people are welcome to use these notes, I created this wiki page as notes for myself and would advise looking at my sources listed below rather than just working from these notes.
+Whilst other people are welcome to use these notes; I created this wiki page as a guide for myself and would advise looking at my sources listed below rather than just working from this wiki.
 
 ## ISO check
 
