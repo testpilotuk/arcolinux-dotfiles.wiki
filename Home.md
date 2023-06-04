@@ -160,9 +160,11 @@ machine-name (anything you like)
 # pacman -S grub efibootmgr(efi only) networkmanager network-manager-applet dialog wpa_supplicant reflector base-devel linux-headers bluez bluez-utils cups hplip alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack bash-completion openssh rsync acpi acpi_call tlp acpid   wireplumber git xdg-utils xdg-user-dirs (nvidia nvidia-utils nvidia-settings for nvidia cards) 
 # pacman -S grub-btrfs
 ```
+### Grub
 
-### UEFI Grub
+#### UEFI Grub
 (read MBR section for grub install under mbr)
+
 ```
 # grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB
 # grub-mkconfig -o /boot/grub/grub.cfg
