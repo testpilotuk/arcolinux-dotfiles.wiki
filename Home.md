@@ -9,7 +9,7 @@ Download the torrent file from https://archlinux.org/download/ and then right cl
 Arco: Download either the .sha256, .md5 or .sha1
 For sha256 run: sha256sum archlinux....x86_64.iso
 
-Arch: On a system with GnuPG installed, do this by downloading the ISO PGP signature (under Checksums in the page Download) to the ISO directory, and verifying it with:
+Arch: On a system with GnuPG installed, do this by downloading the ISO PGP signature (under Checksums on the Download page) to the ISO directory, and verifying it with:
 
 `$ gpg --keyserver-options auto-key-retrieve --verify archlinux-version-x86_64.iso.sig`
 
