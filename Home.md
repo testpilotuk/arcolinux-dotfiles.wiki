@@ -127,7 +127,7 @@ btrfs partition Linux filesystem code 83 /dev/vda2 (rest of the disk)
 
 ### BASE Install
 ```
-# pacstrap -K /mnt base linux linux-firmware amd-ucode (ucode for amd, intel or nvidia) btrfs-progs vim
+# pacstrap -K /mnt base base-devel linux linux-firmware amd-ucode (ucode for amd, intel or nvidia) btrfs-progs vim
 # genfstab -U /mnt >> /mnt/etc/fstab
 # cat /mnt/etc/fstab (to check)
 # arch-chroot /mnt
@@ -155,9 +155,9 @@ machine-name (anything you like)
 
 `# passwd (enter new password for root)`
 
-=== PACMAN
+### PACMAN
 ```
-# pacman -S grub efibootmgr(efi only) networkmanager network-manager-applet dialog wpa_supplicant reflector base-devel linux-headers bluez bluez-utils cups hplip alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack bash-completion openssh rsync acpi acpi_call tlp acpid   wireplumber git xdg-utils xdg-user-dirs (nvidia nvidia-utils nvidia-settings for nvidia cards) 
+# pacman -S grub efibootmgr(efi only) networkmanager network-manager-applet dialog wpa_supplicant reflector linux-headers bluez bluez-utils cups hplip alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack bash-completion openssh rsync acpi acpi_call tlp acpid   wireplumber git xdg-utils xdg-user-dirs (nvidia nvidia-utils nvidia-settings for nvidia cards) 
 # pacman -S grub-btrfs
 ```
 ### Grub
