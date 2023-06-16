@@ -193,7 +193,7 @@ uncomment: %wheel ALL=(ALL) ALL
 # umount -R /mnt ( to identify busy partitions and find cause with fuser
 # reboot
 ```
-On reboot login as the new user and<br />
+On reboot login as the new user and create new home dirs<br />
 `$ xdg-usr-dirs-update`
 
 We will need man pages:<br />
