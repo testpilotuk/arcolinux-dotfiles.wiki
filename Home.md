@@ -169,7 +169,7 @@ machine-name (anything you like)
 # grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-**Note**: When complete (after reboot) you can use: `$ nmtui` (list wifi networks if connecting using wifi)
+**Note**: When complete (after reboot) you can use: `$ nmtui` to list wifi networks
 
 ### Enable services
 ```
