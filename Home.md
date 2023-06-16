@@ -54,8 +54,9 @@ NOTE: If the disk from which you want to boot already has an EFI system partitio
 
 
 ### for mirror:
-`# reflector -c Portugal -a 6 --sort rate --save /etc/pacman.d/mirrorlist`
+`# reflector -c Portugal -a 6 --sort rate --save /etc/pacman.d/mirrorlist`<br/>
 (6 = number of hours since last updated)<br />
+
 or Arcolinux mirrorx which is an alias for:<br />
 `# reflector --age 6 --latest 20  --fastest 20 --threads 5 --sort rate --protocol https --save /etc/pacman.d/mirrorlist`
 
@@ -70,16 +71,16 @@ or Arcolinux mirrorx which is an alias for:<br />
 ```
 
 ### Partitioning
-`lsblk` (to see available storage devices)
+`lsblk` (to see available storage devices)<br />
 
-mbr: swap + root 
-uefi: efi partition + root
+mbr: swap + root<br />
+uefi: efi partition + root<br />
 
 #### UEFI Partitioning:
-cfdisk 
-500M (for EFI system partition - code ef00)
-Rest of disk (for / Linux filesystem)
-Virtual disk are /dev/vda examples for bare metal /dev/sda or /dev/nvme
+cfdisk<br />
+500M (for EFI system partition - code ef00)<br />
+Rest of disk (for / Linux filesystem)<br />
+Virtual disk are /dev/vda examples for bare metal /dev/sda or /dev/nvme<br />
 
 ```
 # mkfs.fat -F32 /dev/sda1 (efi partition name) 
