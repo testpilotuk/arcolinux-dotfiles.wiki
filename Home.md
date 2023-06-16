@@ -222,7 +222,10 @@ $ sudo pacman -S xorg-server xorg-xinit xorg-xsetroot xorg-apps curl wget alacri
 
 ## Install some favourites
 
-`$ sudo pacman -S btop exa starship tldr neofetch imagemagick feh gimp inkscape libreoffice xwallpaper firefox discord lollypop gst-plugins-bad gst-plugins-base gst-plugins-good gst-plugins-ugly thunderbird skypeforlinux-stable-bin steam neovim`
+```
+$ sudo pacman -S btop exa starship tldr neofetch imagemagick feh gimp inkscape libreoffice xwallpaper firefox discord lollypop gst-plugins-bad gst-plugins-base gst-plugins-good gst-plugins-ugly thunderbird skypeforlinux-stable-bin steam neovim
+
+```
 
 `$ yay joplin-desktop arcolinux-meta-steam-amd`
 
