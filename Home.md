@@ -106,9 +106,9 @@ Virtual disk are /dev/vda examples for bare metal /dev/sda or /dev/nvme<br />
 ```
 
 #### MBR Partitioning:
-cfdisk /dev/sda
-choose dos (mbr)
-Swap partition: 2x Ram swap 16G code 82 /dev/sda1
+cfdisk /dev/sda<br />
+choose dos (mbr)<br />
+Swap partition: 2x Ram swap 16G code 82 /dev/sda1<br />
 btrfs partition Linux filesystem code 83 /dev/sda2 (rest of the disk)
 
 ```
