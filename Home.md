@@ -29,7 +29,7 @@ Ignore the trusted signature warning and look for "Good Signature from maintaine
 ## Install
 If you want a keymap other than en_US
 ```
-# localectl list-keymaps | grep gb (or whatever keymap you use)
+# localectl list-keymaps | grep uk (or whatever keymap you use)
 # loadkeys (enter keymap name found from the above search)
 
 ```
@@ -82,48 +82,40 @@ Rest of disk (for / Linux filesystem)
 Virtual disk are /dev/vda examples for bare metal /dev/sda or /dev/nvme
 
 ```
-# mkfs.fat -F32 /dev/vda1 (efi partition name) 
-# mkfs.btrfs /dev/vda2 (use -f to force if needed)
+# mkfs.fat -F32 /dev/sda1 (efi partition name) 
+# mkfs.btrfs /dev/sda2 (use -f to force if needed)
 # blkid (to check the new fs)
-# mount /dev/vda /mnt
+# mount /dev/sda2 /mnt
 # cd /mnt
 # btrfs subvolume create @ (for root subvolume)
 # btrfs subvolume create @home
+
+```
+**Note**: If you want a swapfile create a new subvolume for this and read the [Archwiki btrfs entry](https://wiki.archlinux.org/title/btrfs). Also add any other subvolumes you would like such as /var/log.
+
+```
 # cd
 # umount /mnt
-# mount -o noatime,ssd,space_cache=v2,compress=zstd,discard=async,subvol=@ /dev/vda2 /mnt
+# mount -o noatime,ssd,space_cache=v2,compress=zstd,discard=async,subvol=@ /dev/sda2 /mnt
 # mkdir /mnt/home
 # mount home with same options just change subvol=@home and /dev/vd2 /mnt/home
 # mkdir -p /mnt/boot/efi
-# mount /dev/vda1 /mnt/boot/efi
+# mount /dev/sda1 /mnt/boot/efi
 # lsblk (to check)
 ```
-
-#### SWAP for UEFI
-
-```
-# dd if=/dev/zero of=/swapfile bs=1G count=2 status=progress
-(gives swafile size of count)
-# chmod 600 /swapfile
-# mkswap /swapfile
-# swapon /swapfile
-# vim /etc/fstab
-```
-at empty space on bottom type:
-/swapfile [tab] none [tab] swap [tab] defaults [tab] 0 0
-then save and exit
 
 #### MBR Partitioning:
 cfdisk /dev/sda
 choose dos (mbr)
-Swap partition: 2x Ram swap 16G code 82 /dev/vda1
-btrfs partition Linux filesystem code 83 /dev/vda2 (rest of the disk)
+Swap partition: 2x Ram swap 16G code 82 /dev/sda1
+btrfs partition Linux filesystem code 83 /dev/sda2 (rest of the disk)
 
 ```
-# mkswap /dev/vda1
-# swapon /dev/vda1
-# making the btrfs filesystem is the same as UEFI
+# mkswap /dev/sda1
+# swapon /dev/sda1
 ```
+**Note**: making the btrfs filesystem is the same as UEFI
+
 
 ### BASE Install
 ```
@@ -137,7 +129,7 @@ btrfs partition Linux filesystem code 83 /dev/vda2 (rest of the disk)
 ```
 # ln -sf /usr/share/zoneinfo/Europe/Lisbon /etc/localtime
 # hwclock --systohc
-# vim /etc/locale.gen (uncomment your locale eg. gb_EN)
+# vim /etc/locale.gen (uncomment your locale eg. en_GB.UTF8)
 # locale-gen
 # vim /etc/locale.conf (LANG=en_GB.UTF-8)
 # vim /etc/vconsole.conf (KEYMAP=us)
@@ -172,12 +164,12 @@ machine-name (anything you like)
 
 #### MBR Grub
 ```
-# grub-install --target=i386-pc /dev/vda
+# grub-install --target=i386-pc /dev/sda
 (note for mbr we specify the disk name not the partition name)
 # grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-**Note**: When complete (after reboot) you can use: `$ nntui` (list wifi networks if connecting using wifi)
+**Note**: When complete (after reboot) you can use: `$ nmtui` (list wifi networks if connecting using wifi)
 
 ### Enable services
 ```
