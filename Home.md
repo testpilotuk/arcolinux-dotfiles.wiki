@@ -212,6 +212,20 @@ $ sudo timeshift --create --comments "First backup" --tags D
 Other groups to add to your user
 sys games network scanner power libvirt rfkill users video storage optical lp kvm audio
 
+`usermod -a G 1stgroup,2ndgroup,3rdgroup username`
+
+## Essential software
+
+```
+$ sudo pacman -S xorg-server xorg-xinit xorg-xsetroot xorg-apps curl wget alacritty font-manager cups system-config-printer thunar thunar-archive-plugin thunar-media-tags-plugin thunar-volman gvfs gvfs-afc gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb pavucontrol leafpad tree ttf-jetbrains-mono-nerd
+```
+
+## Install some favourites
+
+`$ sudo pacman -S btop exa starship tldr neofetch imagemagick feh gimp inkscape libreoffice xwallpaper firefox discord lollypop gst-plugins-bad gst-plugins-base gst-plugins-good gst-plugins-ugly thunderbird skypeforlinux-stable-bin steam neovim`
+
+`$ yay joplin-desktop arcolinux-meta-steam-amd`
+
 ## Sources
 
 [Arch Wiki Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
