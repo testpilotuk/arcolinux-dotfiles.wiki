@@ -27,7 +27,7 @@ check the key: `gpg --verify arcolinux-v20.1.4.checksum.sig` (use current .sig f
 Ignore the trusted signature warning and look for "Good Signature from maintainer's name".
 
 ## Install
-If you want a keymap other than en_US
+If you want a keymap other than US
 ```
 # localectl list-keymaps | grep uk (or whatever keymap you use)
 # loadkeys (enter keymap name found from the above search)
