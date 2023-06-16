@@ -230,7 +230,7 @@ $ sudo pacman -S btop exa starship tldr neofetch imagemagick feh gimp inkscape l
 
 ```
 
-`$ yay joplin-desktop arcolinux-meta-steam-amd`
+`$ paru joplin-desktop arcolinux-meta-steam-amd`
 
 ## Sources
 
