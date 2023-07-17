@@ -73,7 +73,7 @@ or Arcolinux mirrorx which is an alias for:<br />
 ### Partitioning
 `lsblk` (to see available storage devices)<br />
 
-mbr: swap + root<br />
+mbr: swap (if needed) + root<br />
 uefi: efi partition + root<br />
 
 #### UEFI Partitioning:
@@ -92,15 +92,15 @@ Virtual disk are /dev/vda examples for bare metal /dev/sda or /dev/nvme<br />
 # btrfs subvolume create @home
 
 ```
-**Note**: If you want a swapfile create a new subvolume for this and read the [Archwiki btrfs entry](https://wiki.archlinux.org/title/btrfs). Also add any other subvolumes you would like such as /var/log.
+**Note**: If you want a swapfile create a new subvolume for this and read the [Archwiki btrfs entry](https://wiki.archlinux.org/title/btrfs). Also add any other subvolumes you would like such as @log on /var/log and @tmp on /tmp.
 
 ```
 # cd
 # umount /mnt
-# mount -o noatime,ssd,space_cache=v2,compress=zstd,discard=async,subvol=@ /dev/sda2 /mnt
+# mount -o rw,noatime,ssd,space_cache=v2,compress=zstd,discard=async,subvol=@ /dev/sda2 /mnt
 # mkdir /mnt/home
 # mount home with same options just change subvol=@home and /dev/vd2 /mnt/home
-# mkdir -p /mnt/boot/efi
+# mkdir -p /mnt/boot/efi 
 # mount /dev/sda1 /mnt/boot/efi
 # lsblk (to check)
 ```
@@ -150,8 +150,9 @@ machine-name (anything you like)
 
 ### PACMAN
 ```
-# pacman -S grub efibootmgr(efi only) networkmanager network-manager-applet dialog wpa_supplicant reflector linux-headers bluez bluez-utils cups hplip alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack bash-completion openssh rsync acpi acpi_call tlp acpid   wireplumber git xdg-utils xdg-user-dirs git (nvidia nvidia-utils nvidia-settings for nvidia cards) 
-# pacman -S grub-btrfs
+# pacman -S grub efibootmgr(efi only) networkmanager network-manager-applet dialog  reflector linux-headers bluez bluez-utils cups hplip alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack bash-completion rsync wireplumber git xdg-utils xdg-user-dirs (nvidia nvidia-utils nvidia-settings for nvidia cards) grub-btrfs
+
+(On laptop also install wpa_supplicant acpi acpi_call tlp acpid)
 ```
 ### Grub
 
@@ -175,11 +176,10 @@ machine-name (anything you like)
 ### Enable services
 ```
 # systemctl enable NetworkManager
-# systemctl enable blootooth (if installed)
-# systemctl enable org.cups.cupsd (if installed)
-# systemctl enable sshd
-# systemctl enable tlp
-# systemctl enable acpid
+# systemctl enable bluetooth
+# systemctl enable cups.service
+# systemctl enable tlp (if installed)
+# systemctl enable acpid (if installed)
 ```
 
 ### Add User
@@ -198,14 +198,14 @@ On reboot login as the new user and create new home dirs<br />
 `$ xdg-usr-dirs-update`
 
 We will need man pages:<br />
-`$ sudo pacman -S man (man-db)`
+`$ sudo pacman -S man (choose man-db)`
 
 ### Add AUR Helper
 ```
-$ git clone https://aur.archlinux.org/paru.git
+$ git clone https://aur.archlinux.org/paru.git (paru or yay or both)
 $ cd paru
 $ makepkg -si
-$ cd
+$ cd 
 $ paru
 $ paru -S timeshift-bin timeshift-autosnap 
 $ sudo timeshift --list-devices
@@ -216,12 +216,12 @@ $ sudo timeshift --create --comments "First backup" --tags D
 Other groups to add to your user
 sys games network scanner power libvirt rfkill users video storage optical lp kvm audio
 
-`usermod -a G 1stgroup,2ndgroup,3rdgroup username`
+`usermod -a -G 1stgroup,2ndgroup,3rdgroup username`
 
 ## Essential software
 
 ```
-$ sudo pacman -S xorg-server xorg-xinit xorg-xsetroot xorg-apps curl wget alacritty font-manager cups system-config-printer thunar thunar-archive-plugin thunar-media-tags-plugin thunar-volman gvfs gvfs-afc gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb pavucontrol leafpad tree ttf-jetbrains-mono-nerd
+$ sudo pacman -S xorg-server xorg-xinit xorg-xsetroot xorg-apps curl wget alacritty font-manager system-config-printer thunar thunar-archive-plugin thunar-media-tags-plugin thunar-volman gvfs gvfs-afc gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb pavucontrol leafpad tree ttf-jetbrains-mono-nerd
 ```
 
 ## Install some favourites
