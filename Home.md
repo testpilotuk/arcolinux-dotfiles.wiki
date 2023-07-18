@@ -239,6 +239,6 @@ $ echo "options snd_usb_audio vid=0x1235 pid=0x8210 device_setup=1" > /etc/modpr
 
 ## Sources
 
-[Arch Wiki Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
-[EF Linux youTube Videos](https://www.youtube.com/@eflinux)
+[Arch Wiki Installation Guide](https://wiki.archlinux.org/title/Installation_guide)<br />
+[EF Linux youTube Videos](https://www.youtube.com/@eflinux)<br />
 [Unfa's Focusrite Scarlett setup](https://www.youtube.com/watch?v=5zFA5piXf8Q&t=540s)
