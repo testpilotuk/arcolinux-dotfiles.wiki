@@ -234,7 +234,7 @@ $ sudo pacman -S btop exa starship tldr neofetch imagemagick feh gimp inkscape l
 `$ paru joplin-desktop arcolinux-meta-steam-amd`
 
 ### For my focusrite scarlett 2i2 3rd gen
-$ sudo su
+$ sudo su<br />
 $ echo "options snd_usb_audio vid=0x1235 pid=0x8210 device_setup=1" > /etc/modprobe.d/snd_usb_audio.conf
 
 ## Sources
